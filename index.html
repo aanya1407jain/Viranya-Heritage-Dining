@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brew Haven Café</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --coffee: #6F4E37;
+  --cream: #F5EFE6;
+  --beige: #E8DCC8;
+  --charcoal: #2B2B2B;
+  --gold: #C8A165;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(245,239,230,0.95);
+  padding: 1rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--coffee);
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--charcoal);
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  color: var(--coffee);
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  padding: 6rem 10%;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--coffee);
+  margin-bottom: 1.5rem;
+}
+
+.section-desc {
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, var(--beige), var(--cream));
+}
+
+.hero-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--coffee);
+}
+
+.hero-content p {
+  margin: 1rem 0 2rem;
+  max-width: 500px;
+}
+
+.btn {
+  background: var(--coffee);
+  color: var(--cream);
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+/* ---------- MENU ---------- */
+.menu-accordion {
+  max-width: 800px;
+}
+
+.menu-category {
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: var(--coffee);
+  color: var(--cream);
+  border: none;
+  text-align: left;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-btn:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+.menu-content {
+  display: none;
+  padding: 1.2rem 1.5rem;
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+
+/* ---------- SPECIALITY ---------- */
+.speciality {
+  background: var(--beige);
+  border-radius: 20px;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.gallery div {
+  height: 180px;
+  background: var(--coffee);
+  border-radius: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--beige);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.05);
+}
+
+
+/* ---------- REVIEWS ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: var(--beige);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+/* ---------- FEEDBACK ---------- */
+form {
+  max-width: 500px;
+}
+
+input, textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--coffee);
+  background: var(--cream);
+}
+
+/* ---------- CONTACT ---------- */
+.contact-info p {
+  margin-bottom: 0.5rem;
+}
+
+.contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-info p {
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--coffee);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.contact-form button {
+  background: var(--coffee);
+  color: var(--cream);
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+@media (max-width:768px){
+  .contact-wrapper{
+    flex-direction: column;
+  }
+}
+
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--coffee);
+  color: var(--cream);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  nav {
+    padding: 1rem 2rem;
+  }
+  section {
+    padding: 5rem 7%;
+  }
+  .hero-content h2 {
+    font-size: 2.4rem;
+  }
+}
+
+#menu-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+  z-index: 2000;
+}
+
+.menu-popup-content {
+  background: var(--cream);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.menu-popup-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--coffee);
+  margin-bottom: 1rem;
+}
+
+.menu-popup-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-popup-content ul li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+#menu-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: var(--coffee);
+  color: var(--cream);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+}
+
+#menu-close:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Viranya~</h1>
+  <ul>
+    <li><a href="#about">Outlet</a></li>
+    <li><a href="#speciality">Speciality</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-content">
+    <h2>Viranya Heritage Dining</h2>
+    <span style="color:#C8A165; font-family:'Playfair Display', serif;">
+        Authentic • Wholesome • Timeless
+    </span>
+    <p>
+      Experience the richness of traditional flavours, wholesome vegetarian meals,
+      and timeless recipes served with warmth and authenticity.
+    </p>
+    <a href="#menu" class="btn">View Our Menu</a>
+  </div>
+</section>
+
+<!-- SPECIALITY -->
+<section id="speciality" class="speciality">
+  <h3 class="section-title">Our Speciality</h3>
+  <p class="section-desc">
+    We specialize in wholesome vegetarian meals prepared fresh every day using
+    quality ingredients and authentic Indian spices. From rich paneer curries
+    and traditional dals to freshly baked breads and satisfying thalis,
+    every dish is cooked to deliver comfort, taste, and value on your plate.
+  </p>
+</section>
+
+
+<!-- MENU -->
+<section id="menu">
+  <h3 class="section-title">Our Menu</h3>
+
+  <div class="menu-accordion">
+
+    <!-- STARTERS -->
+    <div class="menu-category">
+      <button class="menu-btn">Starters</button>
+      <div class="menu-content">
+        <ul>
+          <li>Honey Chilli Potato — ₹149</li>
+          <li>Crispy Corn — ₹129</li>
+          <li>Potato Twisters — ₹49</li>
+          <li>Hara Bhara Kabab — ₹199</li>
+          <li>Cheese Maggie — ₹79</li>
+          <li>Chilli Paneer — ₹149</li>
+          <li>Spring Rolls — ₹119</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MAIN COURSE -->
+    <div class="menu-category">
+      <button class="menu-btn">Main Course</button>
+      <div class="menu-content">
+        <ul>
+          <li>Dal Tadka — ₹129</li>
+          <li>Dal Fry — ₹119</li>
+          <li>Paneer Kolhapuri — ₹199</li>
+          <li>Kadhai Paneer — ₹220</li>
+          <li>Paneer Punjabi — ₹230</li>
+          <li>Paneer Lababdar — ₹220</li>
+          <li>Butter Naan — ₹49</li>
+          <li>Garlic Naan — ₹59</li>
+          <li>Butter Tandoori Roti — ₹19</li>
+          <li>Lachcha Paratha — ₹49</li>
+          <li>Papad (Fry / Dry) — ₹20</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHINESE -->
+    <div class="menu-category">
+      <button class="menu-btn">Chinese</button>
+      <div class="menu-content">
+        <ul>
+          <li>Noodles — ₹79</li>
+          <li>Schezwan Noodles — ₹99</li>
+          <li>Chilli Garlic Noodles — ₹89</li>
+          <li>Manchurian Noodles — ₹99</li>
+          <li>Veg Manchurian (Dry / Gravy) — ₹99 / ₹110</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="menu-category">
+      <button class="menu-btn">Beverages</button>
+      <div class="menu-content">
+        <ul>
+          <li>Tea — ₹20</li>
+          <li>Hot Coffee — ₹30</li>
+          <li>Cold Coffee — ₹50</li>
+          <li>Raita — ₹50</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- THALI -->
+    <div class="menu-category">
+      <button class="menu-btn">Combos</button>
+      <div class="menu-content">
+        <ul>
+          <li>Kadhai Paneer + Butter Naan (2 pcs) — ₹250</li>
+          <li>Paneer Punjabi + Garlic Naan (1 pc) — ₹200</li>
+          <li>Chilli Garlic Noodles + Manchurian (Gravy) — ₹150</li>
+          <li>Chilli Paneer + Spring Rolls + Noodles — ₹180</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h3 class="section-title">Gallery</h3>
+  <div class="gallery">
+    <div class="gallery-item"><img src="images/image1.jpg" alt="Dish 1"></div>
+    <div class="gallery-item"><img src="images/image2.jpg" alt="Dish 2"></div>
+    <div class="gallery-item"><img src="images/image3.jpg" alt="Dish 3"></div>
+    <div class="gallery-item"><img src="images/image4.jpg" alt="Dish 4"></div>
+    <div class="gallery-item"><img src="images/image8.jpg" alt="Dish 8"></div>
+    <div class="gallery-item"><img src="images/image5.jpg" alt="Dish 5"></div>
+    <div class="gallery-item"><img src="images/image6.png" alt="Dish 6"></div>
+    <div class="gallery-item"><img src="images/image7.png" alt="Dish 7"></div>
+  </div>
+</section>
+
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <h3 class="section-title">Customer Reviews</h3>
+  <div class="reviews">
+
+    <div class="review-card">
+      <p>“Absolutely loved the wholesome meals! The thalis are a must-try.”</p>
+      <span>– Aanya</span>
+    </div>
+
+    <div class="review-card">
+      <p>“Authentic flavours, great ambience, and very hygienic. Highly recommended!”</p>
+      <span>– Viraj</span>
+    </div>
+
+    <div class="review-card">
+      <p>“A perfect place for families. The menu is diverse and everything tastes fresh.”</p>
+      <span>– Manya</span>
+    </div>
+
+    <div class="review-card">
+      <p>“Viranya Heritage Dining serves premium vegetarian meals with a homely touch.”</p>
+      <span>– Srishti</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h3 class="section-title">Feedback</h3>
+  <form id="feedback-form">
+    <input type="text" name="user_name" placeholder="Your Name" required>
+    <input type="email" name="user_email" placeholder="Your Email" required>
+    <textarea name="user_feedback" rows="4" placeholder="Your Feedback" required></textarea>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h3 class="section-title">Contact Us</h3>
+
+  <div class="contact-wrapper" style="display:flex; flex-wrap:wrap; gap:2rem;">
+
+    <!-- Contact Info -->
+    <div class="contact-info" style="flex:1; min-width:250px;">
+      <p>📍 Viranya Heritage Dining, City Center</p>
+      <p>📞 +91 98765 xxxxx</p>
+      <p>✉️ aanya1407.jain@gmail.com</p>
+      <p>⏰ Open: 10 AM – 10 PM</p>
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2026 Viranya~. Crafted with 🤎 | Designed by Aanya</p>
+</footer>
+
+<!-- Menu Popup Box -->
+<div id="menu-popup" style="display:none;">
+  <div class="menu-popup-content">
+    <button id="menu-close">&times;</button>
+    <h3 id="menu-title"></h3>
+    <ul id="menu-list"></ul>
+  </div>
+</div>
+
+
+</body>
+
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript">
+(function(){
+   emailjs.init("ai8hpwX0XUXTlRwnI"); // Your EmailJS User ID
+})();
+
+// Menu accordion
+const menuButtons = document.querySelectorAll(".menu-btn");
+const menuPopup = document.getElementById('menu-popup');
+const menuTitle = document.getElementById('menu-title');
+const menuList = document.getElementById('menu-list');
+const menuClose = document.getElementById('menu-close');
+
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    // Set popup title
+    menuTitle.textContent = button.textContent;
+
+    // Get menu items from next div
+    const items = button.nextElementSibling.querySelectorAll('li');
+    menuList.innerHTML = ''; // clear previous
+
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item.textContent;
+      menuList.appendChild(li);
+    });
+
+    // Show popup
+    menuPopup.style.display = 'flex';
+
+  });
+});
+
+// Close popup
+menuClose.addEventListener('click', () => {
+  menuPopup.style.display = 'none';
+});
+
+// Optional: click outside popup to close
+menuPopup.addEventListener('click', (e) => {
+  if(e.target === menuPopup){
+    menuPopup.style.display = 'none';
+  }
+});
+
+
+// Feedback Form
+const form = document.getElementById('feedback-form');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  emailjs.sendForm('service_bul82b9', 'template_er4983q', this)
+    .then(() => {
+      alert('Feedback sent successfully! Pending approval for display.');
+
+      // Add feedback to pending queue
+      const pendingDiv = document.getElementById('pending-reviews');
+      const newPending = document.createElement('div');
+      newPending.className = 'review-card';
+      newPending.innerHTML = `
+        <p>"${form.user_feedback.value}"</p>
+        <span>– ${form.user_name.value}</span>
+        <button class="approve-btn" style="margin-top:0.5rem;padding:0.3rem 0.6rem;border:none;border-radius:5px;cursor:pointer;background:#C8A165;color:#2B2B2B;">Approve</button>
+      `;
+      pendingDiv.appendChild(newPending);
+
+      // Add approve functionality
+      const approveBtn = newPending.querySelector('.approve-btn');
+      approveBtn.addEventListener('click', () => {
+        // Move to live reviews
+        const reviewsDiv = document.querySelector('#reviews .reviews');
+        reviewsDiv.appendChild(newPending);
+        approveBtn.remove(); // remove the approve button
+      });
+
+      form.reset();
+    }, (error) => {
+      alert('Failed to send feedback. Try again later.');
+      console.log(error);
+    });
+});
+
+</script>
+</html>
